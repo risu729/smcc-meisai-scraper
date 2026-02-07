@@ -2,54 +2,31 @@
 
 A tool to download and aggregate credit card statements (Meisai) from Sumitomo Mitsui Card (Vpass) for the past 15 months.
 
-## Features
+## Why Use This?
 
-- **Automated Downloads**: Triggers Chrome to download CSV statements for the last 15 months.
-- **Smart Date Calculation**: Automatically determines the available months based on Vpass rules (11th 21:00 JST).
-- **Multi-Card Support**: Prompts the user to switch cards in the browser and processes them sequentially.
-- **Aggregation**: Combines all transactions from multiple cards and months into a single `aggregated_meisai.csv`.
-- **Encoding Handling**: Automatically converts Shift-JIS CSVs to UTF-8.
-- **Cleanup**: Removes individual downloaded files after processing.
+- **Zero-Effort History**: Automatically downloads up to 15 months of credit card statements from Vpass—files that disappear if you don't save them manually.
+- **Ready-to-Use Data**: Fixes Japanese character encoding (Shift-JIS to UTF-8) and standardizes formatting so you can immediately open files in Excel or Notion.
+- **One File to Rule Them All**: Aggregates transactions from multiple cards into a single, clean `aggregated_meisai.csv` for easy tracking.
+- **Smart Logic**: Knows exactly which statements are available based on the statement date, so you don't waste time checking.
 
-## Prerequisites
+## How to Use
 
-- **Bun**: This project uses [Bun](https://bun.sh/).
-- **Google Chrome**: The script expects Chrome to be installed at `/mnt/c/Program Files/Google/Chrome Beta/Application/chrome.exe` (WSL/Windows setup).
-  - _Note: Modify `CHROME_PATH` in `index.ts` if your path differs._
-- **Vpass Account**: You must be able to log in to Vpass.
+### 1. Run with One Command
+This tool uses `mise` to automatically install dependencies and run the script.
 
-## Setup
+```bash
+mise scrape
+```
 
-1. Install dependencies:
+> **Note**: If the script fails to launch Chrome or find your downloads folder, check `src/config.ts` and update `CHROME_PATH` or `DOWNLOADS_PATH` to match your system.
 
-   ```bash
-   bun install
-   ```
+### 2. Follow Interactive Prompts
+- **Login**: A Chrome window will open. Log in to your Vpass account.
+- **Wait**: The tool will automatically download statements month by month.
+- **Multiple Cards**: If you have multiple cards, switch to the next card in the browser when prompted, then press Enter in the terminal.
 
-2. Configuration:
-   Open `index.ts` and verify the following constants match your environment:
-   - `CHROME_PATH`: Path to your Chrome executable.
-   - `DOWNLOADS_PATH`: Path where Chrome downloads files (should be accessible by the script).
-
-## Usage
-
-1. **Login to Vpass**:
-   Open the configured Chrome browser and log in to [Vpass](https://www.smbc-card.com/mem/index.jsp). Ensure the session is active.
-
-2. **Run the Scraper**:
-
-   ```bash
-   bun run index.ts
-   ```
-
-3. **Follow the Prompts**:
-   - The script will ask for confirmation to start.
-   - It will iterate through the last 15 months.
-   - If a "Vpass Error" (e.g., session timeout) occurs, it will pause and ask you to re-login.
-   - **Switching Cards**: After finishing one card, the script will ask if you want to continue. **Manually select the next card in the Vpass web interface** before confirming "Yes" in the terminal.
-
-4. **Output**:
-   The aggregated transactions will be saved to `aggregated_meisai.csv` in the current directory.
+### 3. Check Results
+Your complete transaction history will be saved as `aggregated_meisai.csv` in the current folder.
 
 ## Troubleshooting
 
